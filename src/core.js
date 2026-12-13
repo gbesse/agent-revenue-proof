@@ -3,7 +3,7 @@ function safeCents(n) {
   return n;
 }
 function index(records, name) {
-  if (!Array.isArray(records)) throw new Error("invalid_" + name);
+  if (!Array.isArray(records) || records.length > 100000) throw new Error("invalid_" + name);
   const map = new Map();
   for (const row of records) {
     if (!row || typeof row.id !== "string" || !row.id || map.has(row.id))
@@ -63,6 +63,10 @@ export function reconcile(data) {
     }
     const quote = quotes.get(invoice.quote_id);
     if (invoice.status !== "paid") continue;
+    if (invoice.currency !== undefined && invoice.currency !== data.currency) {
+      issues.push({ type: "invoice_currency_mismatch", id: invoice.id });
+      continue;
+    }
     const nextPaid = (paidByQuote.get(quote.id) || 0) + invoice.paid_cents;
     if (!Number.isSafeInteger(nextPaid) || nextPaid > quote.total_cents) {
       issues.push({ type: "paid_exceeds_quote", id: invoice.id });

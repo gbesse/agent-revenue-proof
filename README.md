@@ -19,3 +19,12 @@ La fixture est synthétique. Aucun adaptateur live Muse, incwo ou Bruno n'est in
 Contexte : [Muse for Small Business](https://about.fb.com/news/2026/09/introducing-muse-small-business/), [cycle de vente MCP incwo](https://go.incwo.com/agents/mcp/ventes/), [coûts Bruno](https://get-bruno.com/fr/tech).
 
 Le paquet contient `plugin.json` et `mcp.json` au format Agent Plugins. Lors d’une installation locale compatible, placez dans `${PLUGIN_DATA}` le fichier attendu par `mcp.json` et tous les fichiers qu’il référence, puis remplacez les données fictives par vos données privées. La publication dans le répertoire public ChatGPT exige un MCP HTTPS hébergé : cette version stdio locale n’y est pas soumise. OCE et Muse ne sont pas testés.
+
+
+## Mise à jour / Update / Actualización
+
+Une facture en devise différente est signalée et exclue du total. Les historiques sans devise par facture héritent de la devise du relevé.
+
+Exclude invoices with an explicitly different currency from linked totals.
+
+Excluir de los totales vinculados facturas con una moneda explícitamente distinta.
